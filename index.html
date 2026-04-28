@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UX Description Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <section class="authoring-panel" aria-labelledby="appTitle">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Feature List to UX Spec</p>
+            <h1 id="appTitle">개발 디스크립션 빌더</h1>
+          </div>
+          <span class="status-pill">Local Draft</span>
+        </div>
+
+        <div class="field-group">
+          <label for="designGuide">디자인/UX 가이드</label>
+          <textarea id="designGuide" spellcheck="false"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="toneGuide">디스크립션 기본 톤</label>
+          <textarea id="toneGuide" spellcheck="false"></textarea>
+        </div>
+
+        <div class="compact-grid">
+          <label class="field-group compact-field" for="surfaceType">
+            화면 유형
+            <select id="surfaceType">
+              <option value="responsive">반응형 웹</option>
+              <option value="desktop">PC 중심</option>
+              <option value="mobile">Mobile 중심</option>
+              <option value="admin">운영 어드민</option>
+            </select>
+          </label>
+          <label class="field-group compact-field" for="detailDepth">
+            작성 밀도
+            <select id="detailDepth">
+              <option value="brief">최소형</option>
+              <option value="balanced">균형형</option>
+              <option value="deep">상세형</option>
+            </select>
+          </label>
+        </div>
+
+        <section class="pages-section" aria-labelledby="pagesTitle">
+          <div class="label-row">
+            <h2 id="pagesTitle">페이지별 입력</h2>
+            <button class="text-button" id="addPage" type="button">+ 페이지 추가</button>
+          </div>
+          <div id="pageRows" class="page-rows"></div>
+        </section>
+
+        <div class="action-row">
+          <button class="primary-button" id="generate" type="button">디스크립션 생성</button>
+          <button class="secondary-button" id="sample" type="button">샘플 복원</button>
+          <button class="secondary-button" id="resetWork" type="button">작업 리셋</button>
+          <button class="secondary-button danger" id="clear" type="button">초기화</button>
+        </div>
+      </section>
+
+      <section class="output-panel" aria-labelledby="outputTitle">
+        <div class="output-toolbar">
+          <div>
+            <p class="eyebrow">Generated Cards</p>
+            <h2 id="outputTitle">디스크립션 카드</h2>
+          </div>
+        </div>
+
+        <div class="summary-strip" id="summaryStrip">
+          <span>페이지 0개</span>
+          <span>아이템 0개</span>
+          <span>서브 아이템 0개</span>
+        </div>
+
+        <div id="cards" class="cards" aria-live="polite"></div>
+      </section>
+
+      <aside class="reference-panel" aria-label="작성 기준">
+        <section class="reference-block">
+          <div class="label-row">
+            <h2>참고 이미지</h2>
+            <span>기본 구조</span>
+          </div>
+          <button id="imageToggle" class="image-preview" type="button">
+            <img src="assets/reference-frame.png" alt="기능 목록과 개발 디스크립션 카드 참고 이미지" />
+          </button>
+        </section>
+
+        <section class="reference-block">
+          <h2>작성 포맷</h2>
+          <dl class="schema-list">
+            <div>
+              <dt>페이지 단위</dt>
+              <dd>페이지명, 관리 경로, 디자인 타이틀/구성</dd>
+            </div>
+            <div>
+              <dt>1. 아이템 타이틀</dt>
+              <dd>해당 페이지 안의 기능 단위 이름</dd>
+            </div>
+            <div>
+              <dt>2. 아이템 설명</dt>
+              <dd>목적, 노출 조건, UX 동작</dd>
+            </div>
+            <div>
+              <dt>3. 서브 아이템</dt>
+              <dd>구성 요소, 상태, 인터랙션</dd>
+            </div>
+            <div>
+              <dt>4. 서브 아이템 설명</dt>
+              <dd>개발자가 구현할 세부 조건</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="reference-block">
+          <h2>자동 보강 규칙</h2>
+          <div class="rule-list">
+            <span>PC/Mobile 반응형</span>
+            <span>Empty/Loading/Error</span>
+            <span>디자인 구성 비교</span>
+            <span>UX 가이드 우선</span>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <dialog id="imageDialog" class="image-dialog" aria-label="참고 이미지 크게 보기">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="닫기">×</button>
+      </form>
+      <img src="assets/reference-frame.png" alt="기능 목록과 개발 디스크립션 카드 참고 이미지 확대" />
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
